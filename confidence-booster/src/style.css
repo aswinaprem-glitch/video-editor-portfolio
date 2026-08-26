@@ -1,0 +1,151 @@
+* {
+  box-sizing: border-box;
+}
+
+html,
+body,
+#app {
+  width: 100%;
+  height: 100%;
+  margin: 0;
+}
+
+body {
+  background: #000;
+  overflow: hidden;
+  font-family: monospace;
+}
+
+.app {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  background: #000;
+}
+
+#camera {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.hud {
+  position: absolute;
+  top: 30px;
+  left: 30px;
+  color: #00ff88;
+  z-index: 5;
+  text-shadow: 0 0 10px #00ff88;
+}
+
+.title {
+  font-size: 22px;
+  font-weight: bold;
+  letter-spacing: 3px;
+}
+
+.status {
+  margin-top: 8px;
+  font-size: 13px;
+  opacity: 0.8;
+}
+
+.scan-line {
+  position: absolute;
+  left: 0;
+  width: 100%;
+  height: 2px;
+  background: #00ff88;
+  box-shadow: 0 0 15px #00ff88;
+  opacity: 0.7;
+  animation: scan 3s linear infinite;
+}
+
+@keyframes scan {
+  0% {
+    top: 0%;
+  }
+
+  100% {
+    top: 100%;
+  }
+}
+
+.corner {
+  position: absolute;
+  width: 40px;
+  height: 40px;
+  border-color: #00ff88;
+  border-style: solid;
+  z-index: 5;
+}
+
+.top-left {
+  top: 25px;
+  left: 25px;
+  border-width: 2px 0 0 2px;
+}
+
+.top-right {
+  top: 25px;
+  right: 25px;
+  border-width: 2px 2px 0 0;
+}
+
+.bottom-left {
+  bottom: 25px;
+  left: 25px;
+  border-width: 0 0 2px 2px;
+}
+
+.bottom-right {
+  bottom: 25px;
+  right: 25px;
+  border-width: 0 2px 2px 0;
+}
+#overlay {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  z-index: 4;
+  pointer-events: none;
+}
+.stats {
+  position: absolute;
+  top: 90px;
+  left: 30px;
+  width: 260px;
+  z-index: 10;
+  font-family: monospace;
+}
+
+.stat-title {
+  font-size: 13px;
+  letter-spacing: 3px;
+  margin-bottom: 8px;
+}
+
+.meter {
+  width: 100%;
+  height: 8px;
+  border: 1px solid #00ff88;
+  padding: 2px;
+  box-sizing: border-box;
+}
+
+#confidence-fill {
+  width: 0%;
+  height: 100%;
+  background: #00ff88;
+  box-shadow: 0 0 12px #00ff88;
+  transition: width 0.15s ease;
+}
+
+.confidence-value {
+  margin-top: 6px;
+  font-size: 20px;
+  font-weight: bold;
+}
